@@ -1,0 +1,1213 @@
+Here is your complete, single-file **index.html** for **Semester 1 Wrapped (Mirinda Edition)**—all **14 pages**, mobile-friendly, smooth CSS/JS animations, custom animated SVG characters for **Devid** (spiky hair, black shirt & jeans) and **Mugdha** (Ahom traditional attire: golden *Phali*, cream *chula*, patterned *mekhela*, *Joonbiri* jewelry), and **every single textual message copied word-for-word** exactly as you wrote it.
+### Quick setup for GitHub Pages
+ 1. Save the code below as **index.html** in your repository.
+ 2. On **Page 14**, replace YOUR_KANMANI_TRACK_ID (two places near the bottom of the HTML) with the Spotify Track ID for **Kanmani Anbodu** (from Spotify → *Share → Copy link* → the code after /track/).
+ 3. Push to GitHub and enable **Settings → Pages → Deploy from branch (main)**.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sem 1 Wrapped — Mirinda Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0d15;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --gold: #f5c451;
+      --gold-soft: #ffe194;
+      --cream: #fdf6e3;
+      --accent-pink: #ff6b9d;
+      --accent-purple: #8b5cf6;
+      --text-main: #f8f5f0;
+      --text-muted: rgba(248, 245, 240, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Ambient animated background */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 10%, #241936 0%, #0f0d15 55%, #09080d 100%);
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    }
+
+    /* Progress Bars (Wrapped Story Style) */
+    .progress-bar {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      gap: 4px;
+      z-index: 50;
+    }
+    .progress-seg {
+      flex: 1;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.2);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-seg .fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+      transition: width 0.35s ease;
+    }
+    .progress-seg.done .fill,
+    .progress-seg.active .fill {
+      width: 100%;
+    }
+
+    .page-counter {
+      position: absolute;
+      top: 24px;
+      right: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.55);
+      z-index: 50;
+      text-transform: uppercase;
+    }
+
+    /* Slides */
+    .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 52px 22px 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Navigation Controls */
+    .nav-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      pointer-events: auto;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15, 13, 21, 0.72);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-btn:active { transform: scale(0.94); }
+    .nav-btn.primary {
+      background: linear-gradient(135deg, var(--gold), #e89f2c);
+      color: #16110a;
+      border-color: transparent;
+      box-shadow: 0 6px 22px rgba(245, 196, 81, 0.32);
+    }
+    .nav-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+    }
+
+    /* Textured Story Card */
+    .story-card {
+      position: relative;
+      width: 100%;
+      padding: 26px 22px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at top right, rgba(245,196,81,0.12), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(139,92,246,0.16), transparent 60%),
+        rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 196, 81, 0.16);
+      color: var(--gold-soft);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .story-text {
+      position: relative;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #f7f3eb;
+      white-space: pre-line;
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .slide.active .story-text {
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .big-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.08;
+      text-align: center;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 65%, var(--accent-pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .hand-font {
+      font-family: 'Caveat', cursive;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Keyframes */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-4px); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.9; transform: scale(1.08); }
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(-100%) translateX(25px); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(420px) translateX(-55px); opacity: 0.2; }
+    }
+    @keyframes umbrellaFly {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      35% { transform: translate(30px, -25px) rotate(40deg); }
+      75% { transform: translate(160px, -95px) rotate(165deg); opacity: 0.9; }
+      100% { transform: translate(260px, -135px) rotate(240deg); opacity: 0; }
+    }
+    @keyframes splash {
+      0%, 100% { transform: scaleY(0.2) scaleX(0.6); opacity: 0; }
+      50% { transform: scaleY(1.2) scaleX(1.1); opacity: 1; }
+    }
+    @keyframes shakeBadge {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      25% { transform: rotate(3deg) scale(1.05); }
+      50% { transform: rotate(-3deg) scale(1.06); }
+      75% { transform: rotate(2deg) scale(1.03); }
+    }
+    @keyframes spotlightSweep {
+      0%, 100% { transform: rotate(-18deg); opacity: 0.35; }
+      50% { transform: rotate(18deg); opacity: 0.6; }
+    }
+    @keyframes dancerBounce {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    @keyframes musicFloat {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-42px) scale(1.15); opacity: 0; }
+    }
+    @keyframes shiver {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2.5px); }
+      75% { transform: translateX(2.5px); }
+    }
+    @keyframes virusTransfer {
+      0% { left: 62%; top: 38%; opacity: 0; transform: scale(0.5); }
+      20% { opacity: 1; transform: scale(1.1); }
+      80% { opacity: 1; transform: scale(1.1); }
+      100% { left: 26%; top: 38%; opacity: 0; transform: scale(0.6); }
+    }
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(0.4) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.15) rotate(180deg); opacity: 1; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.25; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-5px); }
+    }
+
+    /* Scene Containers */
+    .scene-box {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+      margin-bottom: 14px;
+      background: #141022;
+    }
+
+    /* Page 1: Cover */
+    .cover-glow {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,196,81,0.35), transparent 70%);
+      filter: blur(20px);
+      animation: pulseGlow 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .stat-tile {
+      padding: 18px 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Page 5: Auditorium */
+    .auditorium-bg {
+      background: linear-gradient(180deg, #1b0f2f 0%, #2a153a 42%, #110c19 100%);
+    }
+    .spotlight {
+      position: absolute;
+      top: -20px;
+      width: 140px;
+      height: 280px;
+      background: linear-gradient(180deg, rgba(255,220,130,0.28), transparent);
+      clip-path: polygon(42% 0%, 58% 0%, 100% 100%, 0% 100%);
+      transform-origin: top center;
+      animation: spotlightSweep 4.5s ease-in-out infinite;
+    }
+    .spotlight.s2 {
+      right: 10%;
+      animation-delay: -2.1s;
+      background: linear-gradient(180deg, rgba(255,107,157,0.22), transparent);
+    }
+    .spotlight.s1 { left: 10%; }
+    .stage-floor {
+      position: absolute;
+      top: 112px;
+      left: 0; right: 0;
+      height: 16px;
+      background: linear-gradient(90deg, #3c1f4d, #6b2f6c, #3c1f4d);
+      border-top: 2px solid rgba(245,196,81,0.45);
+    }
+    .dancer {
+      position: absolute;
+      top: 64px;
+      width: 24px;
+      height: 48px;
+      animation: dancerBounce 0.75s ease-in-out infinite;
+    }
+    .dancer.d1 { left: 18%; animation-delay: 0s; }
+    .dancer.d2 { left: 45%; animation-delay: -0.25s; }
+    .dancer.d3 { left: 72%; animation-delay: -0.5s; }
+
+    .crowd-row {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 95px;
+      background: radial-gradient(circle at 50% 0%, #231833, #0b0812 85%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Characters wrapper */
+    .chars-pair {
+      position: absolute;
+      bottom: 14px;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 26px;
+      z-index: 5;
+    }
+
+    .char-svg {
+      width: 102px;
+      height: 145px;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
+    }
+
+    /* Speech Bubble */
+    .speech-bubble {
+      position: relative;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 14px;
+      line-height: 1.48;
+      color: #fff;
+      text-align: center;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .beat-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+    .beat-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,196,81,0.5);
+      background: rgba(245,196,81,0.16);
+      color: var(--gold-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .beat-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .beat-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+    }
+    .beat-dots span.on {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+
+    /* Page 5 Beat states */
+    .alert-stamp {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff2e63;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 6px 20px rgba(255,46,99,0.55);
+      display: none;
+      z-index: 20;
+      animation: shakeBadge 0.45s ease-in-out infinite;
+    }
+    .sparkle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 15;
+    }
+    .sparkle-item {
+      position: absolute;
+      color: var(--gold-soft);
+      font-size: 18px;
+      animation: sparklePop 1.2s ease-in-out infinite;
+    }
+    .wire-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 16;
+    }
+    .music-note {
+      position: absolute;
+      color: #7ee7ff;
+      font-size: 18px;
+      font-weight: bold;
+      animation: musicFloat 1.8s ease-out infinite;
+    }
+    .fever-badge {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff7a45;
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: none;
+      z-index: 22;
+      box-shadow: 0 4px 16px rgba(255,122,69,0.5);
+    }
+    .fever-patch { display: none; }
+    .blush-cheeks { display: none; }
+    .virus-orb {
+      position: absolute;
+      font-size: 20px;
+      display: none;
+      z-index: 25;
+      animation: virusTransfer 1.4s ease-in-out infinite;
+    }
+
+    /* Activate Page 5 beat classes */
+    #auditoriumScene.beat-2 .sparkle-layer { display: block; }
+    #auditoriumScene.beat-3 .alert-stamp { display: block; }
+    #auditoriumScene.beat-4 .wire-overlay { display: block; }
+    #auditoriumScene.beat-5 .fever-badge { display: block; }
+    #auditoriumScene.beat-5 .fever-patch { display: block; }
+    #auditoriumScene.beat-5 .blush-cheeks { display: block; }
+    #auditoriumScene.beat-5 .virus-orb { display: block; }
+    #auditoriumScene.beat-5 #p5Devid,
+    #auditoriumScene.beat-5 #p5Mugdha {
+      animation: shiver 0.25s linear infinite;
+    }
+
+    /* Page 8: Barixa Day */
+    .rain-scene {
+      background: linear-gradient(180deg, #0d1626 0%, #1a2840 60%, #101726 100%);
+      transition: background 1s ease;
+    }
+    .rain-scene.night-mode {
+      background: linear-gradient(180deg, #080712 0%, #181329 58%, #0e0b16 100%);
+    }
+    .rain-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      transition: opacity 0.8s ease;
+    }
+    .rain-drop {
+      position: absolute;
+      top: -20px;
+      width: 2px;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(160,210,255,0), rgba(190,225,255,0.85));
+      animation: rainFall 0.65s linear infinite;
+    }
+    .umbrella-fly {
+      position: absolute;
+      top: 90px;
+      left: 34%;
+      font-size: 36px;
+      z-index: 14;
+      animation: umbrellaFly 2.8s ease-in infinite;
+    }
+    .puddle {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(110, 175, 255, 0.28);
+      border: 1px solid rgba(170, 220, 255, 0.45);
+      z-index: 2;
+      transition: opacity 0.8s ease;
+    }
+    .splash-drop {
+      position: absolute;
+      bottom: 18px;
+      width: 6px;
+      height: 16px;
+      border-radius: 99px;
+      background: rgba(195,230,255,0.85);
+      animation: splash 0.7s ease-in-out infinite;
+    }
+    .streetlights {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+      z-index: 3;
+    }
+    .lamp-pole {
+      position: absolute;
+      bottom: 0;
+      width: 4px;
+      height: 185px;
+      background: #2c2638;
+    }
+    .lamp-cone {
+      position: absolute;
+      top: -6px;
+      left: -48px;
+      width: 100px;
+      height: 190px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 214, 122, 0.45), rgba(255, 214, 122, 0.08) 45%, transparent 75%);
+      clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+    }
+    .lamp-bulb {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 16px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffe8a3;
+      box-shadow: 0 0 18px 6px rgba(255, 214, 122, 0.7);
+    }
+    .rain-scene.night-mode .rain-layer,
+    .rain-scene.night-mode .umbrella-fly,
+    .rain-scene.night-mode .puddle,
+    .rain-scene.night-mode .splash-drop {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .rain-scene.night-mode .streetlights {
+      opacity: 1;
+    }
+    .rain-scene.night-mode .chars-pair {
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+    .rain-scene:not(.night-mode) .chars-pair {
+      animation: bob 0.5s ease-in-out infinite;
+    }
+
+    /* Spotify container on Page 14 */
+    .spotify-wrap {
+      width: 100%;
+      max-width: 350px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .spotify-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #1DB954;
+      color: #0b0b0b;
+      font-weight: 800;
+      font-size: 12px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(29,185,84,0.35);
+    }
+
+    /* Confetti dots */
+    .gold-confetti {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--gold);
+      opacity: 0.7;
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Page 7 dots */
+    .suspense-dots span {
+      display: inline-block;
+      animation: dotPulse 1.1s ease-in-out infinite;
+    }
+    .suspense-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .suspense-dots span:nth-child(3) { animation-delay: 0.36s; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Progress -->
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="page-counter" id="pageCounter">1 / 14</div>
+
+    <!-- All 14 Slides -->
+    <div class="slides" id="slides">
+
+      <!-- PAGE 1: Cover -->
+      <section class="slide active" data-page="1">
+        <div class="cover-glow"></div>
+        <span class="tag-pill">Gauhati University • 2026</span>
+        <h1 class="big-title">Semester 1<br>Wrapped</h1>
+        <p class="hand-font" style="font-size: 30px; color: var(--gold-soft); margin-bottom: 10px;">Mirinda Edition ✨</p>
+        <p class="subtitle">A tiny chaotic recap of the first sem,<br>inside jokes, fever transfers & rainy days.</p>
+
+        <div style="display:flex; align-items:flex-end; justify-content:center; gap:18px; margin-top:26px;">
+          <!-- Devid Mini -->
+          <svg class="char-svg" style="animation: sway 3.4s ease-in-out infinite;" viewBox="0 0 100 140">
+            <rect x="28" y="88" width="18" height="44" rx="6" fill="#2c3e50"/>
+            <rect x="54" y="88" width="18" height="44" rx="6" fill="#2c3e50"/>
+            <path d="M22 60 Q50 52 78 60 L74 96 L26 96 Z" fill="#18181f" stroke="#30303d" stroke-width="1.5"/>
+            <circle cx="50" cy="36" r="22" fill="#f1c7a3"/>
+            <path d="M26 30 L34 10 L43 22 L51 6 L59 22 L69 10 L74 30 Z" fill="#1c1922"/>
+            <circle cx="42" cy="37" r="2.7" fill="#1c1922"/>
+            <circle cx="58" cy="37" r="2.7" fill="#1c1922"/>
+            <path d="M43 47 Q50 53 57 47" stroke="#5b342e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <!-- Mugdha Mini (Ahom Attire) -->
+          <svg class="char-svg" style="animation: sway 3.4s ease-in-out infinite -1.2s;" viewBox="0 0 100 140">
+            <!-- Long sleek hair behind -->
+            <path d="M25 32 Q50 10 75 32 L78 88 L22 88 Z" fill="#18141c"/>
+            <!-- Mekhela (cream & gold patterned) -->
+            <path d="M26 84 L74 84 L82 134 L18 134 Z" fill="#f7ebd2" stroke="#d4a23a" stroke-width="1.8"/>
+            <path d="M21 118 L79 118" stroke="#c82d46" stroke-width="4" stroke-dasharray="6 4"/>
+            <path d="M24 106 L76 106" stroke="#d4a23a" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <!-- Cream Chula (blouse) -->
+            <path d="M26 58 Q50 52 74 58 L72 86 L28 86 Z" fill="#fdf6e3" stroke="#e5c882" stroke-width="1.4"/>
+            <!-- Golden Phali / Riha drape -->
+            <path d="M24 62 Q50 78 76 58 L74 72 Q50 92 26 76 Z" fill="#f5c451" stroke="#b98319" stroke-width="1.2"/>
+            <!-- Joonbiri Necklace -->
+            <path d="M38 58 Q50 69 62 58" stroke="#d4a23a" stroke-width="2.5" fill="none"/>
+            <path d="M44 64 Q50 73 56 64 Z" fill="#f5c451" stroke="#b98319" stroke-width="1"/>
+            <!-- Face -->
+            <circle cx="50" cy="36" r="21" fill="#f5cfb0"/>
+            <!-- Hair parting -->
+            <path d="M29 33 Q50 12 71 33 Q58 22 50 24 Q42 22 29 33 Z" fill="#18141c"/>
+            <circle cx="42" cy="37" r="2.7" fill="#1c1922"/>
+            <circle cx="58" cy="37" r="2.7" fill="#1c1922"/>
+            <circle cx="50" cy="32" r="1.8" fill="#c82d46"/>
+            <path d="M43 46 Q50 52 57 46" stroke="#6e3636" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- PAGE 2: Stats -->
+      <section class="slide" data-page="2">
+        <span class="tag-pill">By The Numbers</span>
+        <h2 class="big-title" style="font-size:30px;">Your 1st Sem Stats</h2>
+        <p class="subtitle">Verified by absolutely zero official sources</p>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Chaotic Energy</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num">Top 2</div>
+            <div class="stat-label">GU Days Included You</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num">3-4 hrs</div>
+            <div class="stat-label">Stuck in Borokhun</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-num">1x</div>
+            <div class="stat-label">Fever Transferred 🤒</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: Title / Teaser -->
+      <section class="slide" data-page="3">
+        <span class="tag-pill">Top 3 Days at GU</span>
+        <h2 class="big-title" style="font-size:32px;">Wait a second...</h2>
+        <p class="subtitle" style="margin-top:8px; max-width:300px;">
+          Out of an entire semester of lectures, naps, and random campus chaos — here’s how the leaderboard actually turned out.
+        </p>
+        <div style="margin-top:26px; font-size:48px; animation: floatSlow 2.4s ease-in-out infinite;">🏆</div>
+      </section>
+
+      <!-- PAGE 4: Textual (Exact user text) -->
+      <section class="slide" data-page="4">
+        <div class="story-card">
+          <span class="tag-pill">Sem 1 Recap</span>
+          <p class="story-text">you know the GU experience for the first few months especially the full first sem wasn't eh that productive or memorable, but if i have to bring out top 3 days of the uni, like  1sem wrap type 3rd no eh will be yes freshers r din tu a especially the ending few hours, but second aru first nombor r geitat Suprinsgly you are included</p>
+        </div>
+      </section>
+
+      <!-- PAGE 5: Rank #2 Auditorium Interactive Beats -->
+      <section class="slide" data-page="5">
+        <span class="tag-pill">#2 Most Memorable Day • Mirinda</span>
+
+        <div class="scene-box auditorium-bg" id="auditoriumScene">
+          <div class="spotlight s1"></div>
+          <div class="spotlight s2"></div>
+          <div class="stage-floor"></div>
+
+          <!-- Dancing performers silhouettes -->
+          <svg class="dancer d1" viewBox="0 0 24 48">
+            <circle cx="12" cy="8" r="5" fill="#d9b4ff" opacity="0.7"/>
+            <path d="M12 13 L12 30 M12 18 L3 12 M12 18 L21 24 M12 30 L5 44 M12 30 L19 42" stroke="#d9b4ff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+          <svg class="dancer d2" viewBox="0 0 24 48">
+            <circle cx="12" cy="8" r="5" fill="#ffe194" opacity="0.75"/>
+            <path d="M12 13 L12 30 M12 18 L2 22 M12 18 L22 10 M12 30 L6 43 M12 30 L18 44" stroke="#ffe194" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+          <svg class="dancer d3" viewBox="0 0 24 48">
+            <circle cx="12" cy="8" r="5" fill="#ff9cc2" opacity="0.7"/>
+            <path d="M12 13 L12 30 M12 18 L4 11 M12 18 L20 22 M12 30 L7 44 M12 30 L19 40" stroke="#ff9cc2" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+
+          <!-- Crowd foreground -->
+          <div class="crowd-row"></div>
+
+          <!-- Alert Stamp (Beat 3) -->
+          <div class="alert-stamp">GAY ALLEGATIONS: HIGH 📈</div>
+
+          <!-- Fever Badge (Beat 5) -->
+          <div class="fever-badge">🤒 FEVER SUCCESSFULLY TRANSFERRED 🤝</div>
+
+          <!-- Sparkles (Beat 2) -->
+          <div class="sparkle-layer">
+            <span class="sparkle-item" style="left:22%; top:46%;">✨</span>
+            <span class="sparkle-item" style="left:41%; top:40%; animation-delay:-0.4s;">⭐</span>
+            <span class="sparkle-item" style="left:29%; top:34%; animation-delay:-0.8s;">✨</span>
+          </div>
+
+          <!-- Virus Transfer Orb (Beat 5) -->
+          <div class="virus-orb">🦠</div>
+
+          <!-- Wired Headphones SVG Overlay (Beat 4) -->
+          <div class="wire-overlay">
+            <svg viewBox="0 0 400 310" style="width:100%; height:100%;">
+              <!-- White connecting headphone wire -->
+              <path d="M158 192 Q200 250 242 192" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              <path d="M200 221 L200 252" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <rect x="196" y="250" width="8" height="14" rx="3" fill="#dfe6e9"/>
+              <!-- Earbuds -->
+              <circle cx="158" cy="192" r="5" fill="#fff"/>
+              <circle cx="242" cy="192" r="5" fill="#fff"/>
+            </svg>
+            <span class="music-note" style="left:36%; top:50%;">♪</span>
+            <span class="music-note" style="left:58%; top:46%; animation-delay:-0.7s;">♫</span>
+          </div>
+
+          <!-- Characters Pair -->
+          <div class="chars-pair">
+            <!-- Devid -->
+            <svg class="char-svg" id="p5Devid" viewBox="0 0 100 140">
+              <rect x="28" y="88" width="18" height="44" rx="6" fill="#2c3e50"/>
+              <rect x="54" y="88" width="18" height="44" rx="6" fill="#2c3e50"/>
+              <path d="M22 60 Q50 52 78 60 L74 96 L26 96 Z" fill="#18181f" stroke="#30303d" stroke-width="1.5"/>
+              <circle cx="50" cy="36" r="22" fill="#f1c7a3"/>
+              <path d="M26 30 L34 10 L43 22 L51 6 L59 22 L69 10 L74 30 Z" fill="#1c1922"/>
+              <circle cx="42" cy="37" r="2.7" fill="#1c1922"/>
+              <circle cx="58" cy="37" r="2.7" fill="#1c1922"/>
+              <path d="M43 47 Q50 53 57 47" stroke="#5b342e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Fever Patch & Blush -->
+              <rect class="fever-patch" x="39" y="20" width="22" height="7" rx="2" fill="#e6f7ff" stroke="#8fd3ff"/>
+              <circle class="blush-cheeks" cx="35" cy="43" r="4.5" fill="#ff6b6b" opacity="0.55"/>
+              <circle class="blush-cheeks" cx="65" cy="43" r="4.5" fill="#ff6b6b" opacity="0.55"/>
+            </svg>
+
+            <!-- Mugdha (Ahom Attire) -->
+            <svg class="char-svg" id="p5Mugdha" viewBox="0 0 100 140">
+              <path d="M25 32 Q50 10 75 32 L78 88 L22 88 Z" fill="#18141c"/>
+              <path d="M26 84 L74 84 L82 134 L18 134 Z" fill="#f7ebd2" stroke="#d4a23a" stroke-width="1.8"/>
+              <path d="M21 118 L79 118" stroke="#c82d46" stroke-width="4" stroke-dasharray="6 4"/>
+              <path d="M26 58 Q50 52 74 58 L72 86 L28 86 Z" fill="#fdf6e3" stroke="#e5c882" stroke-width="1.4"/>
+              <path d="M24 62 Q50 78 76 58 L74 72 Q50 92 26 76 Z" fill="#f5c451" stroke="#b98319" stroke-width="1.2"/>
+              <path d="M44 64 Q50 73 56 64 Z" fill="#f5c451" stroke="#b98319" stroke-width="1"/>
+              <circle cx="50" cy="36" r="21" fill="#f5cfb0"/>
+              <path d="M29 33 Q50 12 71 33 Q58 22 50 24 Q42 22 29 33 Z" fill="#18141c"/>
+              <circle cx="42" cy="37" r="2.7" fill="#1c1922"/>
+              <circle cx="58" cy="37" r="2.7" fill="#1c1922"/>
+              <circle cx="50" cy="32" r="1.8" fill="#c82d46"/>
+              <path d="M43 46 Q50 52 57 46" stroke="#6e3636" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- Fever Patch & Blush -->
+              <rect class="fever-patch" x="39" y="20" width="22" height="7" rx="2" fill="#e6f7ff" stroke="#8fd3ff"/>
+              <circle class="blush-cheeks" cx="35" cy="43" r="4.5" fill="#ff6b6b" opacity="0.55"/>
+              <circle class="blush-cheeks" cx="65" cy="43" r="4.5" fill="#ff6b6b" opacity="0.55"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="speech-bubble" id="p5Dialogue">
+          "you know devid moi bihu xikhsilu agote, i know to play the tabla and other instruments especially harmonium too"
+        </div>
+
+        <div class="beat-controls">
+          <div class="beat-dots" id="p5Dots">
+            <span class="on"></span><span></span><span></span><span></span><span></span>
+          </div>
+          <button class="beat-btn" id="p5NextBeat">Next beat →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 6: Textual (Exact user text) -->
+      <section class="slide" data-page="6">
+        <div class="story-card">
+          <span class="tag-pill">About #2</span>
+          <p class="story-text">So ya this was no 2 you know- it felt good re, like okay i didn't "LIKE" you or heivur kiba kibi tetia, we were just starting off as friends ofc, so ofc tur logot kotah online e start hoisil so i actually found very fun to talk with so tenekua karubar logot eneke face to face and having a goofy time, felt actually bhal yk, and legit iman cool lagisil tur past xuni, past mane like bihu tabla, dance, plus gaan o gaisili it was like very like damn suali joni cool ase kintu, so ya interactive moment with a new person in uni, you would be my top experience lel</p>
+        </div>
+      </section>
+
+      <!-- PAGE 7: Suspense Teaser -->
+      <section class="slide" data-page="7">
+        <div class="cover-glow" style="background: radial-gradient(circle, rgba(139,92,246,0.4), transparent 70%);"></div>
+        <span class="tag-pill">Drumroll Please...</span>
+        <h2 class="big-title" style="font-size:32px; margin-top:8px;">
+          "So first nombor would be<span class="suspense-dots"><span>.</span><span>.</span><span>.</span></span> Ehm"
+        </h2>
+      </section>
+
+      <!-- PAGE 8: Rank #1 "The barixa day" -->
+      <section class="slide" data-page="8">
+        <span class="tag-pill">#1 Most Memorable Day • The barixa day</span>
+
+        <div class="scene-box rain-scene" id="rainScene">
+          <!-- Heavy rain streaks -->
+          <div class="rain-layer" id="rainLayer"></div>
+
+          <!-- Flying umbrella -->
+          <div class="umbrella-fly">☂️</div>
+
+          <!-- Puddle & Splash -->
+          <div class="puddle"></div>
+          <div class="splash-drop" style="left:41%;"></div>
+          <div class="splash-drop" style="left:58%; animation-delay:-0.35s;"></div>
+
+          <!-- Night streetlights (shown in calm ending beat) -->
+          <div class="streetlights">
+            <div class="lamp-pole" style="left:22%;">
+              <div class="lamp-cone"></div>
+              <div class="lamp-bulb"></div>
+            </div>
+            <div class="lamp-pole" style="left:78%;">
+              <div class="lamp-cone"></div>
+              <div class="lamp-bulb"></div>
+            </div>
+          </div>
+
+          <!-- Characters Pair -->
+          <div class="chars-pair">
+            <svg class="char-svg" viewBox="0 0 100 140">
+              <rect x="28" y="88" width="18" height="44" rx="6" fill="#2c3e50"/>
+              <rect x="54" y="88" width="18" height="44" rx="6" fill="#2c3e50"/>
+              <path d="M22 60 Q50 52 78 60 L74 96 L26 96 Z" fill="#18181f" stroke="#30303d" stroke-width="1.5"/>
+              <circle cx="50" cy="36" r="22" fill="#f1c7a3"/>
+              <path d="M26 30 L34 10 L43 22 L51 6 L59 22 L69 10 L74 30 Z" fill="#1c1922"/>
+              <circle cx="42" cy="37" r="2.7" fill="#1c1922"/>
+              <circle cx="58" cy="37" r="2.7" fill="#1c1922"/>
+              <path d="M43 47 Q50 53 57 47" stroke="#5b342e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </svg>
+
+            <svg class="char-svg" viewBox="0 0 100 140">
+              <path d="M25 32 Q50 10 75 32 L78 88 L22 88 Z" fill="#18141c"/>
+              <path d="M26 84 L74 84 L82 134 L18 134 Z" fill="#f7ebd2" stroke="#d4a23a" stroke-width="1.8"/>
+              <path d="M21 118 L79 118" stroke="#c82d46" stroke-width="4" stroke-dasharray="6 4"/>
+              <path d="M26 58 Q50 52 74 58 L72 86 L28 86 Z" fill="#fdf6e3" stroke="#e5c882" stroke-width="1.4"/>
+              <path d="M24 62 Q50 78 76 58 L74 72 Q50 92 26 76 Z" fill="#f5c451" stroke="#b98319" stroke-width="1.2"/>
+              <path d="M44 64 Q50 73 56 64 Z" fill="#f5c451" stroke="#b98319" stroke-width="1"/>
+              <circle cx="50" cy="36" r="21" fill="#f5cfb0"/>
+              <path d="M29 33 Q50 12 71 33 Q58 22 50 24 Q42 22 29 33 Z" fill="#18141c"/>
+              <circle cx="42" cy="37" r="2.7" fill="#1c1922"/>
+              <circle cx="58" cy="37" r="2.7" fill="#1c1922"/>
+              <circle cx="50" cy="32" r="1.8" fill="#c82d46"/>
+              <path d="M43 46 Q50 52 57 46" stroke="#6e3636" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="speech-bubble" id="p8Dialogue">
+          🌧️ Trapped in the university rain — umbrella flown away, splashing straight into the puddle!
+        </div>
+
+        <div class="beat-controls">
+          <div class="beat-dots" id="p8Dots">
+            <span class="on"></span><span></span><span></span>
+          </div>
+          <button class="beat-btn" id="p8NextBeat">Next scene →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 9: Textual (Exact user text) -->
+      <section class="slide" data-page="9">
+        <div class="story-card">
+          <span class="tag-pill">About #1</span>
+          <p class="story-text">Lel yes nombor ek ot toi e aso, ei heidina that ami borokhun ot fasi goisilu jeh pisot 3,4 gonta maan tat e thakilu then end ot toi hostel goli jeh, yes yes... eh bhal asil beh i felt that day to be the most memorable lel idk the whole atmosphere was pure chaotic which made it fun, like moi ane memorable din bur kiba grand type ke nasau o, the lil chaotic unplanned wale are my favs afterall so ya it felt good the whole 3-4 hours to be special yk maybe that was the day i actually started to "feel" kiba for you</p>
+        </div>
+      </section>
+
+      <!-- PAGE 10: Textual (Exact user text) -->
+      <section class="slide" data-page="10">
+        <div class="story-card">
+          <span class="tag-pill">Note</span>
+          <p class="story-text">like 1sem went bohot jaldi, made some good friends, met some good people as well, but ya you were one of the coolest most fun one i met, you are a great person mugdha, never change yourself for other people- the right ones will appreciate your unhinged, chaotic, chalant behavior as well</p>
+        </div>
+      </section>
+
+      <!-- PAGE 11: Textual (Exact user text) -->
+      <section class="slide" data-page="11">
+        <div class="story-card">
+          <span class="tag-pill">Honest Talk</span>
+          <p class="story-text">i know i messed up the bond in middle and maybe it still eh najanu aru thoda hard to forgive- won't bring it up again but still aru ya sorry about it... 
+and well for the liking you thing, i eh ya accepted the whole thing it will never happen i mean " Us" And ya maybe moi ready o nohoi aibur xetrot maybe i am better as a friend then as something else, so ya eventually the thoughts will go away, moi aneh forcefully "eh baade napau ja bhal" koribo khuja nai but i already see you more as a good friend so moi heibur mathat aru ahibo diya nai tho all good</p>
+        </div>
+      </section>
+
+      <!-- PAGE 12: Textual (Exact user text) -->
+      <section class="slide" data-page="12">
+        <div class="story-card">
+          <span class="tag-pill">Always Rooting For You</span>
+          <p class="story-text">one thing again eh i will miss you dei, eh someway i already toi uni eribi(neet pai yes) which i yes want you to, i mean i want you to be happy in a field you are comfortable in and i know how much medical field in the long term means for you so i do want you to achieve that, but tar mane heitu nohoi i won't miss you, i will ya, hard to say goodbye dei especially to you, not saying it as because bhal pua aibur saying it as a friend aru, so ya it will be hard to  aru goodbye kua, and looking at my 1st sem wrap you already can guess with whom or jar logot i had the most good fun time, so ya eh i hope our bonds stays tho jiman o distance ahe, don't want to lose you completely aru</p>
+        </div>
+      </section>
+
+      <!-- PAGE 13: Textual (NO character) -->
+      <section class="slide" data-page="13">
+        <div class="story-card">
+          <span class="tag-pill">Before You Go</span>
+          <p class="story-text">well eikhini bostu moi letter ot likhi dilu hoi tuk before you went home but goru tu besi e joldi gushi goli plus ya don't take it as a romantic gesture or something besi e effort din kora bostu lel i mean ya ji mon ot thake i say it in words aru</p>
+        </div>
+      </section>
+
+      <!-- PAGE 14: Grand Finale with Mugdha Ahom Character + Kanmani Anbodu -->
+      <section class="slide" data-page="14">
+        <div class="gold-confetti" style="top:14%; left:16%;"></div>
+        <div class="gold-confetti" style="top:20%; right:18%; background:#ff6b9d; animation-delay:-1s;"></div>
+        <div class="gold-confetti" style="top:34%; left:10%; background:#7ee7ff; animation-delay:-2s;"></div>
+
+        <span class="tag-pill">Happy New Year ✨</span>
+
+        <!-- Mugdha returns in Ahom attire -->
+        <svg class="char-svg" style="width:118px; height:158px; margin-bottom:6px; animation: sway 3s ease-in-out infinite;" viewBox="0 0 100 140">
+          <path d="M25 32 Q50 10 75 32 L78 88 L22 88 Z" fill="#18141c"/>
+          <path d="M26 84 L74 84 L82 134 L18 134 Z" fill="#f7ebd2" stroke="#d4a23a" stroke-width="1.8"/>
+          <path d="M21 118 L79 118" stroke="#c82d46" stroke-width="4" stroke-dasharray="6 4"/>
+          <path d="M24 106 L76 106" stroke="#d4a23a" stroke-width="2.5" stroke-dasharray="4 4"/>
+          <path d="M26 58 Q50 52 74 58 L72 86 L28 86 Z" fill="#fdf6e3" stroke="#e5c882" stroke-width="1.4"/>
+          <path d="M24 62 Q50 78 76 58 L74 72 Q50 92 26 76 Z" fill="#f5c451" stroke="#b98319" stroke-width="1.2"/>
+          <path d="M38 58 Q50 69 62 58" stroke="#d4a23a" stroke-width="2.5" fill="none"/>
+          <path d="M44 64 Q50 73 56 64 Z" fill="#f5c451" stroke="#b98319" stroke-width="1"/>
+          <circle cx="50" cy="36" r="21" fill="#f5cfb0"/>
+          <path d="M29 33 Q50 12 71 33 Q58 22 50 24 Q42 22 29 33 Z" fill="#18141c"/>
+          <circle cx="42" cy="37" r="2.7" fill="#1c1922"/>
+          <circle cx="58" cy="37" r="2.7" fill="#1c1922"/>
+          <circle cx="50" cy="32" r="1.8" fill="#c82d46"/>
+          <path d="M43 46 Q50 52 57 46" stroke="#6e3636" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>
+
+        <div class="story-card" style="padding:18px 16px;">
+          <p class="story-text" style="font-size:13.8px; line-height:1.55;">Cheers to surviving the first sem dei, i wish you a happy new year , stay happy, bhalke thakibi (mekuri, kukur r pora kamur khuwa r pora bashi thakibi aneo ek makha bheji lobo laga hoi ish) and take careee, kiba thakile ya well adda maribo kiba, mirinda always there ofc</p>
+        </div>
+
+        <!-- Spotify Embed for Kanmani Anbodu -->
+        <div class="spotify-wrap">
+          <iframe
+            style="border-radius:12px; width:100%; height:80px; border:0;"
+            src="https://open.spotify.com/embed/track/YOUR_KANMANI_TRACK_ID?utm_source=generator&theme=0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+          <a class="spotify-link" href="https://open.spotify.com/track/YOUR_KANMANI_TRACK_ID" target="_blank" rel="noopener">
+            ♪ Open "Kanmani Anbodu" in Spotify
+          </a>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Nav -->
+    <div class="nav-bar">
+      <button class="nav-btn" id="prevBtn" disabled>← Back</button>
+      <button class="nav-btn primary" id="nextBtn">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const total = slides.length;
+    const progressBar = document.getElementById('progressBar');
+    const pageCounter = document.getElementById('pageCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let current = 0;
+
+    // Build top progress segments
+    slides.forEach((_, idx) => {
+      const seg = document.createElement('div');
+      seg.className = 'progress-seg';
+      seg.innerHTML = '<div class="fill"></div>';
+      seg.addEventListener('click', () => goTo(idx));
+      progressBar.appendChild(seg);
+    });
+    const segs = Array.from(document.querySelectorAll('.progress-seg'));
+
+    function goTo(idx) {
+      if (idx < 0 || idx >= total) return;
+      slides[current].classList.remove('active');
+      current = idx;
+      slides[current].classList.add('active');
+      slides[current].scrollTop = 0;
+
+      segs.forEach((s, i) => {
+        s.classList.toggle('done', i < current);
+        s.classList.toggle('active', i === current);
+      });
+
+      pageCounter.textContent = `${current + 1} / ${total}`;
+      prevBtn.disabled = current === 0;
+      nextBtn.textContent = current === total - 1 ? 'Replay ↻' : 'Next →';
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => {
+      if (current === total - 1) goTo(0);
+      else goTo(current + 1);
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextBtn.click();
+      if (e.key === 'ArrowLeft') prevBtn.click();
+    });
+
+    // Generate Rain Drops for Page 8
+    const rainLayer = document.getElementById('rainLayer');
+    for (let i = 0; i < 42; i++) {
+      const drop = document.createElement('div');
+      drop.className = 'rain-drop';
+      drop.style.left = Math.random() * 100 + '%';
+      drop.style.animationDuration = (0.45 + Math.random() * 0.45) + 's';
+      drop.style.animationDelay = (-Math.random() * 1) + 's';
+      rainLayer.appendChild(drop);
+    }
+
+    // Page 5 Interactive Beat Sequence
+    const p5Beats = [
+      '"you know devid moi bihu xikhsilu agote, i know to play the tabla and other instruments especially harmonium too"',
+      '✨ Devid: *fully mesmerized mode activated*',
+      'Mugdha: "damn that ass on that boy tho" — Devid: "oh damn xosha sun—"',
+      '🎧 Sharing wired headphones together in the crowded auditorium ♪ ♫',
+      '🤒 Plot twist: Mugdha had a fever that day... and Devid caught it too!'
+    ];
+    let p5Idx = 0;
+    const auditoriumScene = document.getElementById('auditoriumScene');
+    const p5Dialogue = document.getElementById('p5Dialogue');
+    const p5Dots = Array.from(document.querySelectorAll('#p5Dots span'));
+    const p5NextBeat = document.getElementById('p5NextBeat');
+
+    function setP5Beat(i) {
+      p5Idx = i % p5Beats.length;
+      auditoriumScene.className = 'scene-box auditorium-bg beat-' + (p5Idx + 1);
+      p5Dialogue.textContent = p5Beats[p5Idx];
+      p5Dots.forEach((d, idx) => d.classList.toggle('on', idx === p5Idx));
+      p5NextBeat.textContent = p5Idx === p5Beats.length - 1 ? 'Replay scene ↻' : 'Next beat →';
+    }
+    p5NextBeat.addEventListener('click', () => setP5Beat(p5Idx + 1));
+
+    // Page 8 Interactive Rain -> Dialogue -> Night Walk Sequence
+    const p8Beats = [
+      { text: '🌧️ Trapped in the university rain — umbrella flown away, splashing straight into the puddle!', night: false },
+      { text: 'Mugdha: "dui laat dim koisilu xonkal jau bol gorh"', night: false },
+      { text: '✨ No more rain — just warm city lights, walking in the dark and talking.', night: true }
+    ];
+    let p8Idx = 0;
+    const rainScene = document.getElementById('rainScene');
+    const p8Dialogue = document.getElementById('p8Dialogue');
+    const p8Dots = Array.from(document.querySelectorAll('#p8Dots span'));
+    const p8NextBeat = document.getElementById('p8NextBeat');
+
+    function setP8Beat(i) {
+      p8Idx = i % p8Beats.length;
+      rainScene.classList.toggle('night-mode', p8Beats[p8Idx].night);
+      p8Dialogue.textContent = p8Beats[p8Idx].text;
+      p8Dots.forEach((d, idx) => d.classList.toggle('on', idx === p8Idx));
+      p8NextBeat.textContent = p8Idx === p8Beats.length - 1 ? 'Replay scene ↻' : 'Next scene →';
+    }
+    p8NextBeat.addEventListener('click', () => setP8Beat(p8Idx + 1));
+
+    // Init
+    goTo(0);
+  </script>
+</body>
+</html>
+
+```
